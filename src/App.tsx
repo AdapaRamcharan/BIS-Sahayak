@@ -10,6 +10,9 @@ import { StandardFinderView } from './components/StandardFinderView';
 import { ServiceGuideView } from './components/ServiceGuideView';
 import { LabLocatorView } from './components/LabLocatorView';
 import { SavedStandardsView } from './components/SavedStandardsView';
+import { LandingPage } from './components/LandingPage';
+import { LoginPage } from './components/LoginPage';
+import { ProfilePage, UserProfile } from './components/ProfilePage';
 import { StandardDetailModal } from './components/StandardDetailModal';
 import { LicenceVerifierModal } from './components/LicenceVerifierModal';
 import { CompareIsoModal } from './components/CompareIsoModal';
@@ -20,6 +23,35 @@ export default function App() {
   const [currentTab, setCurrentTab] = useState<NavigationTab>('home');
   const [appMode, setAppMode] = useState<AppMode>('consumer');
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
+    try {
+      return JSON.parse(localStorage.getItem('bis_auth') ?? 'false');
+    } catch (error) {
+      console.warn('Auth localStorage read error:', error);
+      return false;
+    }
+  });
+  const [screen, setScreen] = useState<'landing' | 'login' | 'profile' | 'app'>('landing');
+  const [userProfile, setUserProfile] = useState<UserProfile>(() => {
+    try {
+      const savedProfile = localStorage.getItem('bis_user_profile');
+      if (savedProfile) {
+        return JSON.parse(savedProfile);
+      }
+    } catch (error) {
+      console.warn('Profile localStorage read error:', error);
+    }
+
+    return {
+      name: '',
+      email: '',
+      phone: '',
+      organisation: '',
+      role: '',
+      region: '',
+      accessType: 'Enterprise portal',
+    };
+  });
 
   // Modals & Sub-views
   const [selectedStandard, setSelectedStandard] = useState<StandardItem | null>(null);
@@ -50,6 +82,28 @@ export default function App() {
     }
   }, [savedStandards]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem('bis_user_profile', JSON.stringify(userProfile));
+    } catch (error) {
+      console.warn('User profile save error:', error);
+    }
+  }, [userProfile]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('bis_auth', JSON.stringify(isAuthenticated));
+    } catch (error) {
+      console.warn('Auth save error:', error);
+    }
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (!isAuthenticated && screen !== 'landing' && screen !== 'login') {
+      setScreen('login');
+    }
+  }, [isAuthenticated, screen]);
+
   const handleToggleSave = (standard: StandardItem) => {
     setSavedStandards((prev) => {
       const exists = prev.some((s) => s.id === standard.id);
@@ -68,12 +122,60 @@ export default function App() {
     setCurrentTab('assistant');
   };
 
+  const handleProfileUpdate = (updatedProfile: UserProfile) => {
+    setUserProfile(updatedProfile);
+  };
+
+  const handleLogin = ({ email }: { email: string; password: string }) => {
+    setIsAuthenticated(true);
+    if (email) {
+      setUserProfile((prev) => ({ ...prev, email }));
+    }
+    setCurrentTab('home');
+    setScreen('app');
+  };
+
+  if (screen === 'landing') {
+    return (
+      <LandingPage
+        onOpenLogin={() => setScreen('login')}
+      />
+    );
+  }
+
+  if (screen === 'login') {
+    return (
+      <LoginPage
+        onLogin={handleLogin}
+        onBackToLanding={() => setScreen('landing')}
+      />
+    );
+  }
+
+  if (screen === 'profile') {
+    return (
+      <ProfilePage
+        user={userProfile}
+        onBackToDashboard={() => {
+          setScreen('app');
+          setCurrentTab('home');
+        }}
+        onUpdateProfile={handleProfileUpdate}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#081425]/95 text-[#d8e3fb] flex flex-col font-hanken">
       {/* Top Application Bar */}
       <TopAppBar
         currentTab={currentTab}
-        setCurrentTab={setCurrentTab}
+        setCurrentTab={(tab) => {
+          setCurrentTab(tab);
+          if (tab === 'profile') {
+            setScreen('profile');
+          }
+        }}
         appMode={appMode}
         setAppMode={setAppMode}
         onOpenMenu={() => setIsDrawerOpen(true)}
@@ -84,7 +186,15 @@ export default function App() {
         {/* Navigation Sidebar / Drawer */}
         <NavigationDrawer
           currentTab={currentTab}
-          setCurrentTab={setCurrentTab}
+          setCurrentTab={(tab) => {
+            setCurrentTab(tab);
+            if (tab === 'profile') {
+              setScreen('profile');
+            }
+            if (tab !== 'profile') {
+              setScreen('app');
+            }
+          }}
           isOpen={isDrawerOpen}
           onClose={() => setIsDrawerOpen(false)}
           onOpenLicenceVerifier={() => setIsLicenceVerifierOpen(true)}
@@ -93,6 +203,17 @@ export default function App() {
 
         {/* Content View Router */}
         <div className="flex-1 md:pl-72 flex flex-col min-h-[calc(100vh-4rem)]">
+          {currentTab === 'profile' && (
+            <ProfilePage
+              user={userProfile}
+              onBackToDashboard={() => {
+                setCurrentTab('home');
+                setScreen('app');
+              }}
+              onUpdateProfile={handleProfileUpdate}
+            />
+          )}
+
           {currentTab === 'home' && (
             <DashboardView
               appMode={appMode}

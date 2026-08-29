@@ -7,6 +7,7 @@ export type NavigationTab =
   | 'services' 
   | 'labs' 
   | 'saved' 
+  | 'profile' 
   | 'history' 
   | 'feedback' 
   | 'support';

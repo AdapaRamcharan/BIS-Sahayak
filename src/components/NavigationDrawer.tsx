@@ -30,6 +30,7 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
     { id: 'services', label: 'Service & Schemes Guide', icon: 'description' },
     { id: 'labs', label: 'Lab Locator', icon: 'biotech' },
     { id: 'saved', label: 'My Saved Standards', icon: 'bookmark', badge: savedCount > 0 ? savedCount : undefined },
+    { id: 'profile', label: 'Profile & Access', icon: 'person' },
     { id: 'history', label: 'History & Logs', icon: 'history' },
   ];
 

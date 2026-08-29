@@ -114,6 +114,16 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
 
       {/* Right side: Mode Toggle (Consumer / Industry) */}
       <div className="flex items-center gap-2">
+        <button
+          onClick={() => setCurrentTab('profile')}
+          className={`hidden md:inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-all ${
+            currentTab === 'profile'
+              ? 'bg-[#d7790d] text-[#141c2a]'
+              : 'border border-white/10 bg-[#1f2a3c] text-[#d8e3fb] hover:border-[#3b4d68]'
+          }`}
+        >
+          Profile
+        </button>
         <div className="hidden sm:flex items-center gap-2 mr-2 text-[10px] font-mono-code text-[#7b8394] uppercase tracking-wider">
           <span className="w-1.5 h-1.5 rounded-full bg-[#72de5c]" />
           Knowledge services online
