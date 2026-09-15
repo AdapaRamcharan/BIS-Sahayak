@@ -11,14 +11,14 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
   setCurrentTab,
 }) => {
   return (
-    <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-[#152031] border-t border-white/10 shadow-lg rounded-t-xl md:hidden pb-safe">
+    <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center gap-1 border-t border-slate-200/90 bg-white/95 px-3 py-2.5 shadow-[0_-12px_32px_rgba(23,43,58,0.10)] backdrop-blur-xl md:hidden pb-safe">
       {/* Home Button */}
       <button
         onClick={() => setCurrentTab('home')}
-        className={`flex flex-col items-center justify-center rounded-xl p-2 transition-all w-16 ${
+        className={`relative flex min-w-16 flex-col items-center justify-center rounded-xl px-2 py-1.5 transition-all ${
           currentTab === 'home'
-            ? 'bg-[#d7790d] text-[#141c2a] scale-95 shadow-md'
-            : 'text-[#c6c6cc] hover:text-[#bfc6da]'
+            ? 'bg-[#fff4e9] text-[#a95614] shadow-[inset_0_0_0_1px_rgba(198,106,22,0.18)]'
+            : 'text-[#5f7180] hover:bg-[#f2f5f7] hover:text-[#172b3a]'
         }`}
       >
         <span
@@ -27,16 +27,17 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
         >
           home
         </span>
-        <span className="font-space text-[10px] mt-0.5 font-bold">Home</span>
+        <span className="font-space mt-0.5 text-[10px] font-bold">Home</span>
+        {currentTab === 'home' && <span className="absolute -top-2 h-0.5 w-7 rounded-full bg-[#c66a16]" />}
       </button>
 
       {/* Assistant Button */}
       <button
         onClick={() => setCurrentTab('assistant')}
-        className={`flex flex-col items-center justify-center rounded-xl p-2 transition-all w-16 relative ${
+        className={`relative flex min-w-16 flex-col items-center justify-center rounded-xl px-2 py-1.5 transition-all ${
           currentTab === 'assistant'
-            ? 'bg-[#d7790d] text-[#141c2a] scale-95 shadow-md'
-            : 'text-[#c6c6cc] hover:text-[#bfc6da]'
+            ? 'bg-[#eef7f2] text-[#277a54] shadow-[inset_0_0_0_1px_rgba(39,122,84,0.18)]'
+            : 'text-[#5f7180] hover:bg-[#f2f5f7] hover:text-[#172b3a]'
         }`}
       >
         <span
@@ -45,20 +46,20 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
         >
           smart_toy
         </span>
-        <span className="font-space text-[10px] mt-0.5 font-bold">Assistant</span>
+        <span className="font-space mt-0.5 text-[10px] font-bold">Assistant</span>
         {/* Active green pulsing dot when assistant is ready */}
         {currentTab === 'assistant' && (
-          <div className="absolute -top-1 -right-1 w-3 h-3 bg-[#72de5c] rounded-full border-2 border-[#152031] shadow-[0_0_8px_#72de5c]" />
+          <div className="absolute -right-0.5 -top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#277a54]" />
         )}
       </button>
 
       {/* Finder Button */}
       <button
         onClick={() => setCurrentTab('finder')}
-        className={`flex flex-col items-center justify-center rounded-xl p-2 transition-all w-16 ${
+        className={`relative flex min-w-16 flex-col items-center justify-center rounded-xl px-2 py-1.5 transition-all ${
           currentTab === 'finder'
-            ? 'bg-[#d7790d] text-[#141c2a] scale-95 shadow-md'
-            : 'text-[#c6c6cc] hover:text-[#bfc6da]'
+            ? 'bg-[#fff4e9] text-[#a95614] shadow-[inset_0_0_0_1px_rgba(198,106,22,0.18)]'
+            : 'text-[#5f7180] hover:bg-[#f2f5f7] hover:text-[#172b3a]'
         }`}
       >
         <span
@@ -67,16 +68,17 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
         >
           search
         </span>
-        <span className="font-space text-[10px] mt-0.5 font-bold">Finder</span>
+        <span className="font-space mt-0.5 text-[10px] font-bold">Finder</span>
+        {currentTab === 'finder' && <span className="absolute -top-2 h-0.5 w-7 rounded-full bg-[#c66a16]" />}
       </button>
 
       {/* Services Button */}
       <button
         onClick={() => setCurrentTab('services')}
-        className={`flex flex-col items-center justify-center rounded-xl p-2 transition-all w-16 ${
+        className={`relative flex min-w-16 flex-col items-center justify-center rounded-xl px-2 py-1.5 transition-all ${
           currentTab === 'services'
-            ? 'bg-[#d7790d] text-[#141c2a] scale-95 shadow-md'
-            : 'text-[#c6c6cc] hover:text-[#bfc6da]'
+            ? 'bg-[#fff4e9] text-[#a95614] shadow-[inset_0_0_0_1px_rgba(198,106,22,0.18)]'
+            : 'text-[#5f7180] hover:bg-[#f2f5f7] hover:text-[#172b3a]'
         }`}
       >
         <span
@@ -85,7 +87,8 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
         >
           grid_view
         </span>
-        <span className="font-space text-[10px] mt-0.5 font-bold">Services</span>
+        <span className="font-space mt-0.5 text-[10px] font-bold">Services</span>
+        {currentTab === 'services' && <span className="absolute -top-2 h-0.5 w-7 rounded-full bg-[#c66a16]" />}
       </button>
     </nav>
   );

@@ -215,7 +215,7 @@ export const AssistantChatView: React.FC<AssistantChatViewProps> = ({
   };
 
   return (
-    <div className="flex-1 flex flex-col h-[calc(100vh-4rem)] relative overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#152031]/50 via-[#081425] to-[#081425]">
+    <div className="assistant-workspace flex-1 flex flex-col h-[calc(100vh-4rem)] relative overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#152031]/50 via-[#081425] to-[#081425]">
       {/* Scanning Progress Bar Animation (when searching/analyzing) */}
       {isLoading && (
         <div className="absolute top-0 left-0 w-full h-[2.5px] bg-white/5 z-20 overflow-hidden">

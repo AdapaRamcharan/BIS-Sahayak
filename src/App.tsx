@@ -31,7 +31,9 @@ export default function App() {
       return false;
     }
   });
-  const [screen, setScreen] = useState<'landing' | 'login' | 'profile' | 'app'>('landing');
+  const [screen, setScreen] = useState<'landing' | 'login' | 'profile' | 'app'>(() => (
+    isAuthenticated ? 'app' : 'landing'
+  ));
   const [userProfile, setUserProfile] = useState<UserProfile>(() => {
     try {
       const savedProfile = localStorage.getItem('bis_user_profile');
@@ -135,6 +137,13 @@ export default function App() {
     setScreen('app');
   };
 
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    setIsDrawerOpen(false);
+    setCurrentTab('home');
+    setScreen('landing');
+  };
+
   if (screen === 'landing') {
     return (
       <LandingPage
@@ -166,7 +175,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#081425]/95 text-[#d8e3fb] flex flex-col font-hanken">
+    <div className="min-h-screen bg-[#f1f5f9] text-[#172b3a] flex flex-col font-hanken">
       {/* Top Application Bar */}
       <TopAppBar
         currentTab={currentTab}
@@ -179,6 +188,7 @@ export default function App() {
         appMode={appMode}
         setAppMode={setAppMode}
         onOpenMenu={() => setIsDrawerOpen(true)}
+        onLogout={handleLogout}
       />
 
       {/* Main Framework Layout (Sidebar + Center Content) */}
@@ -202,7 +212,7 @@ export default function App() {
         />
 
         {/* Content View Router */}
-        <div className="flex-1 md:pl-72 flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="app-workspace flex-1 md:pl-72 flex flex-col min-h-[calc(100vh-4rem)]">
           {currentTab === 'profile' && (
             <ProfilePage
               user={userProfile}
@@ -268,7 +278,7 @@ export default function App() {
           )}
 
           {(currentTab === 'history' || currentTab === 'feedback' || currentTab === 'support') && (
-            <div className="flex-grow px-4 md:px-8 pt-6 pb-24 md:pb-12 max-w-3xl mx-auto w-full space-y-6 animate-fadeIn">
+            <div className="utility-page grow px-4 md:px-8 pt-6 pb-24 md:pb-12 max-w-3xl mx-auto w-full space-y-6 animate-fadeIn">
               <div className="space-y-1">
                 <h2 className="font-space text-2xl font-bold text-[#d8e3fb]">
                   {currentTab === 'history' ? 'Activity & Inquiry History' : 'Support & Grievance'}

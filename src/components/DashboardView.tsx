@@ -18,9 +18,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const recentStandards = BIS_STANDARDS.slice(0, 4);
 
   return (
-    <main className="flex-grow px-4 md:px-8 lg:px-10 pt-8 pb-24 md:pb-12 space-y-8 max-w-[1280px] mx-auto w-full animate-fadeIn">
+    <main className="dashboard-page flex-grow px-4 md:px-8 lg:px-10 pt-8 pb-24 md:pb-12 space-y-8 max-w-[1280px] mx-auto w-full animate-fadeIn">
       {/* Welcome Header */}
-      <section className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 flag-accent pl-4">
+      <section className="dashboard-welcome flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 flag-accent pl-4">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#72de5c] animate-pulse"></span>
@@ -44,7 +44,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* AI Assistant Entry Point (Exact match for the highlighted hero card) */}
       <section
         onClick={() => onNavigate('assistant')}
-        className="bg-[#17253a] rounded-xl p-5 md:p-7 border border-[#72de5c]/25 ai-glow relative overflow-hidden group cursor-pointer transition-all hover:border-[#72de5c]/60 hover:bg-[#1b2d43]"
+        className="dashboard-ai-entry bg-[#17253a] rounded-xl p-5 md:p-7 border border-[#72de5c]/25 ai-glow relative overflow-hidden group cursor-pointer transition-all hover:border-[#72de5c]/60 hover:bg-[#1b2d43]"
       >
         {/* Ambient Glow */}
         <div className="absolute -right-10 -top-10 w-36 h-36 bg-[#72de5c]/10 rounded-full blur-2xl group-hover:bg-[#72de5c]/25 transition-all"></div>
@@ -77,7 +77,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Standard Finder Card */}
         <div
           onClick={() => onNavigate('finder')}
-          className="bg-[#111c2d] rounded-lg p-4 md:p-5 border border-white/10 hover:border-[#ffb77a]/50 transition-all cursor-pointer group flex flex-col justify-between min-h-36 hover:bg-[#17253a]"
+          className="dashboard-quick-card bg-[#111c2d] rounded-lg p-4 md:p-5 border border-white/10 hover:border-[#ffb77a]/50 transition-all cursor-pointer group flex flex-col justify-between min-h-36 hover:bg-[#17253a]"
         >
           <div className="flex justify-between items-start">
             <div className="p-2.5 bg-[#2f3a4c] rounded-md inline-block shadow-inner">
@@ -100,7 +100,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Service Guide Card */}
         <div
           onClick={() => onNavigate('services')}
-          className="bg-[#111c2d] rounded-lg p-4 md:p-5 border border-white/10 hover:border-[#ffb77a]/50 transition-all cursor-pointer group flex flex-col justify-between min-h-36 hover:bg-[#17253a]"
+          className="dashboard-quick-card bg-[#111c2d] rounded-lg p-4 md:p-5 border border-white/10 hover:border-[#ffb77a]/50 transition-all cursor-pointer group flex flex-col justify-between min-h-36 hover:bg-[#17253a]"
         >
           <div className="flex justify-between items-start">
             <div className="p-2.5 bg-[#2f3a4c] rounded-md inline-block shadow-inner">
@@ -123,7 +123,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Lab Finder (Full Width on Mobile) */}
         <div
           onClick={() => onNavigate('labs')}
-          className="sm:col-span-2 lg:col-span-1 bg-[#111c2d] rounded-lg p-4 md:p-5 border border-white/10 hover:border-[#ffb77a]/50 transition-all cursor-pointer group flex flex-row items-center justify-between hover:bg-[#17253a]"
+          className="dashboard-quick-card sm:col-span-2 lg:col-span-1 bg-[#111c2d] rounded-lg p-4 md:p-5 border border-white/10 hover:border-[#ffb77a]/50 transition-all cursor-pointer group flex flex-row items-center justify-between hover:bg-[#17253a]"
         >
           <div className="flex items-center gap-4">
             <div className="p-3 bg-[#2f3a4c] rounded-md shadow-inner">
@@ -145,7 +145,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </section>
 
       {/* Knowledge Base Stats Banner */}
-      <section className="bg-[#111c2d] rounded-xl p-4 md:p-5 border border-white/5 shadow-inner">
+      <section className="dashboard-status bg-[#111c2d] rounded-xl p-4 md:p-5 border border-white/5 shadow-inner">
         <h3 className="font-space text-xs text-[#c6c6cc] uppercase tracking-wider font-bold mb-3 flex items-center justify-between">
           <span>Knowledge Base Status</span>
           <span className="text-[10px] font-mono-code text-[#72de5c] flex items-center gap-1">
@@ -187,11 +187,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </section>
 
       {/* Quick Launch Suggestions */}
-      <section className="space-y-2">
-        <h3 className="font-space text-xs text-[#c6c6cc] uppercase tracking-wider font-bold">
-          Quick Inquiries
-        </h3>
-        <div className="flex flex-wrap gap-2">
+      <div className="dashboard-lower-grid">
+        <section className="dashboard-inquiries space-y-2">
+          <h3 className="font-space text-xs text-[#c6c6cc] uppercase tracking-wider font-bold">
+            Quick Inquiries
+          </h3>
+          <div className="flex flex-wrap gap-2">
           <button
             onClick={() => onStartAssistantWithPrompt('What are the standard requirements for packaged drinking water in India?')}
             className="px-3 py-1.5 rounded-full bg-[#152031] hover:bg-[#1f2a3c] border border-white/10 hover:border-[#ffb77a] text-xs font-hanken text-[#d8e3fb] transition-all flex items-center gap-1.5 text-left"
@@ -206,73 +207,72 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <span className="material-symbols-outlined text-[14px] text-[#72de5c]">toys</span>
             <span>Toy Safety QCO</span>
           </button>
-          <button
-            onClick={() => onStartAssistantWithPrompt('What concrete grade and mix design rules are specified in IS 456:2000?')}
-            className="px-3 py-1.5 rounded-full bg-[#152031] hover:bg-[#1f2a3c] border border-white/10 hover:border-[#ffb77a] text-xs font-hanken text-[#d8e3fb] transition-all flex items-center gap-1.5 text-left"
-          >
-            <span className="material-symbols-outlined text-[14px] text-[#bfc6da]">foundation</span>
-            <span>Concrete IS 456</span>
-          </button>
-        </div>
-      </section>
-
-      {/* Recent Activity / Saved Standards */}
-      <section className="space-y-3">
-        <div className="flex justify-between items-center border-b border-white/10 pb-2">
-          <h3 className="font-space text-xs text-[#c6c6cc] uppercase tracking-wider font-bold flex items-center gap-2">
-            <span className="material-symbols-outlined text-sm text-[#ffb77a]">history</span>
-            <span>Recent Activity</span>
-          </h3>
-          <button
-            onClick={() => onNavigate('finder')}
-            className="text-xs text-[#bfc6da] hover:text-[#ffb77a] font-space font-semibold transition-colors"
-          >
-            View All
-          </button>
-        </div>
-
-        <div className="space-y-2">
-          {recentStandards.map((std, idx) => (
-            <div
-              key={std.id}
-              onClick={() => onSelectStandard(std)}
-              className="relative bg-[#152031] rounded-lg p-3.5 md:p-4 border border-white/5 flex gap-3 items-center cursor-pointer hover:bg-[#1f2a3c] transition-all group overflow-hidden"
+            <button
+              onClick={() => onStartAssistantWithPrompt('What concrete grade and mix design rules are specified in IS 456:2000?')}
+              className="px-3 py-1.5 rounded-full bg-[#152031] hover:bg-[#1f2a3c] border border-white/10 hover:border-[#ffb77a] text-xs font-hanken text-[#d8e3fb] transition-all flex items-center gap-1.5 text-left"
             >
-              {/* Colored left accent stripe */}
+              <span className="material-symbols-outlined text-[14px] text-[#bfc6da]">foundation</span>
+              <span>Concrete IS 456</span>
+            </button>
+          </div>
+        </section>
+
+        <section className="dashboard-activity space-y-3">
+          <div className="flex justify-between items-center border-b border-white/10 pb-2">
+            <h3 className="font-space text-xs text-[#c6c6cc] uppercase tracking-wider font-bold flex items-center gap-2">
+              <span className="material-symbols-outlined text-sm text-[#ffb77a]">history</span>
+              <span>Recent Activity</span>
+            </h3>
+            <button
+              onClick={() => onNavigate('finder')}
+              className="text-xs text-[#bfc6da] hover:text-[#ffb77a] font-space font-semibold transition-colors"
+            >
+              View All
+            </button>
+          </div>
+
+          <div className="space-y-2">
+            {recentStandards.map((std, idx) => (
               <div
-                className={`w-1 absolute left-0 top-0 bottom-0 ${
-                  idx === 0 ? 'bg-[#d7790d]' : idx === 1 ? 'bg-[#72de5c]' : 'bg-[#bfc6da]'
-                }`}
-              />
+                key={std.id}
+                onClick={() => onSelectStandard(std)}
+                className="relative bg-[#152031] rounded-lg p-3.5 md:p-4 border border-white/5 flex gap-3 items-center cursor-pointer hover:bg-[#1f2a3c] transition-all group overflow-hidden"
+              >
+                <div
+                  className={`w-1 absolute left-0 top-0 bottom-0 ${
+                    idx === 0 ? 'bg-[#d7790d]' : idx === 1 ? 'bg-[#72de5c]' : 'bg-[#bfc6da]'
+                  }`}
+                />
 
-              <div className="flex-grow pl-2">
-                <div className="flex items-center gap-2 mb-0.5">
-                  <h4 className="font-mono-code text-xs md:text-sm font-bold text-[#d8e3fb] group-hover:text-[#ffb77a] transition-colors">
-                    {std.isCode}
-                  </h4>
-                  {std.isMandatoryQCO && (
-                    <span className="px-1.5 py-0.2 rounded text-[9px] font-mono-code bg-[#d7790d]/20 text-[#ffb77a] border border-[#d7790d]/40">
-                      QCO Mandatory
-                    </span>
-                  )}
+                <div className="flex-grow pl-2">
+                  <div className="flex items-center gap-2 mb-0.5">
+                    <h4 className="font-mono-code text-xs md:text-sm font-bold text-[#d8e3fb] group-hover:text-[#ffb77a] transition-colors">
+                      {std.isCode}
+                    </h4>
+                    {std.isMandatoryQCO && (
+                      <span className="px-1.5 py-0.2 rounded text-[9px] font-mono-code bg-[#d7790d]/20 text-[#ffb77a] border border-[#d7790d]/40">
+                        QCO Mandatory
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-[#c6c6cc] line-clamp-1 font-hanken">
+                    {std.title}
+                  </p>
                 </div>
-                <p className="text-xs text-[#c6c6cc] line-clamp-1 font-hanken">
-                  {std.title}
-                </p>
-              </div>
 
-              <div className="flex items-center gap-2 flex-shrink-0">
-                <span className="text-[10px] text-[#7b8394] font-mono-code">
-                  {std.lastUpdated || 'Recently'}
-                </span>
-                <span className="material-symbols-outlined text-[#7b8394] group-hover:text-white group-hover:translate-x-0.5 transition-all text-sm">
-                  arrow_forward
-                </span>
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <span className="text-[10px] text-[#7b8394] font-mono-code">
+                    {std.lastUpdated || 'Recently'}
+                  </span>
+                  <span className="material-symbols-outlined text-[#7b8394] group-hover:text-white group-hover:translate-x-0.5 transition-all text-sm">
+                    arrow_forward
+                  </span>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      </div>
     </main>
   );
 };

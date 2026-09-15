@@ -1,5 +1,4 @@
 import React from 'react';
-import { FileCheck2 } from 'lucide-react';
 import { AppMode, NavigationTab } from '../types';
 
 interface TopAppBarProps {
@@ -8,6 +7,7 @@ interface TopAppBarProps {
   appMode: AppMode;
   setAppMode: (mode: AppMode) => void;
   onOpenMenu: () => void;
+  onLogout: () => void;
 }
 
 export const TopAppBar: React.FC<TopAppBarProps> = ({
@@ -16,9 +16,10 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
   appMode,
   setAppMode,
   onOpenMenu,
+  onLogout,
 }) => {
   return (
-    <header className="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 md:px-8 h-16 bg-[#081425] border-b border-white/10 shadow-sm backdrop-blur-md flag-accent">
+    <header className="top-app-bar fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 md:px-8 h-16 bg-[#081425] border-b border-white/10 shadow-sm backdrop-blur-md flag-accent">
       {/* Left side: Menu Trigger + Brand Logo */}
       <div className="flex items-center gap-3">
         <button
@@ -32,18 +33,10 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
 
         <div 
           onClick={() => setCurrentTab('home')}
-          className="flex items-center gap-2 cursor-pointer group"
+          className="flex items-center gap-2 cursor-pointer group pl-1"
         >
-          <div className="relative w-9 h-9 rounded-lg bg-[#e88a05] flex items-center justify-center shadow-[0_4px_10px_rgba(217,119,6,0.25)] overflow-hidden">
-            <div className="absolute -right-1 -bottom-1 w-6 h-6 rounded-md border-2 border-white/35 rotate-6" />
-            <div className="relative w-6 h-7 rounded-[3px] bg-white flex flex-col items-center justify-center shadow-sm">
-              <span className="font-mono-code text-[9px] leading-none font-bold text-[#b45309]">IS</span>
-              <span className="w-3 h-px bg-[#b45309] mt-1" />
-              <FileCheck2 className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#238b57] text-white p-[2px] stroke-[3]" />
-            </div>
-          </div>
           <div>
-            <h1 className="font-space text-lg md:text-xl font-bold text-[#bfc6da] tracking-tight group-hover:text-white transition-colors">
+            <h1 className="brand-title font-space text-lg md:text-xl font-bold text-[#bfc6da] tracking-tight group-hover:text-[#164a7a] transition-colors">
               BIS Sahayak
             </h1>
             <span className="hidden sm:inline-block text-[10px] font-mono-code text-[#ffb77a] tracking-widest uppercase">
@@ -123,6 +116,12 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
           }`}
         >
           Profile
+        </button>
+        <button
+          onClick={onLogout}
+          className="hidden md:inline-flex items-center gap-2 rounded-full border border-[#ffb77a]/40 bg-[#1c2433] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#ffb77a] transition-all hover:bg-[#2a3548]"
+        >
+          Logout
         </button>
         <div className="hidden sm:flex items-center gap-2 mr-2 text-[10px] font-mono-code text-[#7b8394] uppercase tracking-wider">
           <span className="w-1.5 h-1.5 rounded-full bg-[#72de5c]" />

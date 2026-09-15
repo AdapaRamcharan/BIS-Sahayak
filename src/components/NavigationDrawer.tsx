@@ -40,29 +40,29 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 md:hidden transition-opacity"
+          className="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 md:hidden transition-opacity"
         />
       )}
 
       {/* Drawer Container (Desktop Sidebar + Mobile Drawer) */}
       <aside
-        className={`fixed top-16 left-0 bottom-0 w-72 bg-[#0d192b] border-r border-white/10 shadow-2xl flex flex-col p-4 z-50 md:z-40 transition-transform duration-300 ease-in-out flag-accent ${
+        className={`fixed top-16 left-0 bottom-0 w-72 bg-[#0d192b] border-r border-white/10 shadow-[12px_0_32px_rgba(0,0,0,0.24)] flex flex-col p-4 z-50 md:z-40 transition-transform duration-300 ease-in-out flag-accent ${
           isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         }`}
       >
         {/* Drawer Header */}
         <div className="flex items-center justify-between pb-4 mb-2 border-b border-white/10">
           <div>
-            <h2 className="font-space text-base font-bold text-[#d8e3fb] tracking-tight">
+            <h2 className="font-space text-base font-bold text-[#edf1f5] tracking-tight">
               BIS Sahayak
             </h2>
-            <p className="text-[11px] font-mono-code text-[#7b8394] mt-1">
+            <p className="text-[11px] font-mono-code text-[#8998aa] mt-1">
               Standards and service access
             </p>
           </div>
           <button
             onClick={onClose}
-            className="md:hidden text-[#c6c6cc] hover:text-white p-1 rounded-lg hover:bg-white/10"
+            className="md:hidden text-[#b2bfce] hover:text-white p-1 rounded-lg hover:bg-white/10"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
@@ -81,8 +81,8 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
                 }}
                 className={`flex items-center justify-between p-3 rounded-lg font-hanken text-sm font-medium transition-all text-left w-full group ${
                   isActive
-                    ? 'bg-[#d7790d] text-[#141c2a] font-bold shadow-[0_0_15px_rgba(215,121,13,0.25)]'
-                    : 'text-[#c6c6cc] hover:bg-[#2a3548]/50 hover:text-[#d8e3fb]'
+                    ? 'bg-[#202d40] text-[#d5ae7c] font-bold shadow-[inset_3px_0_0_#c39a68]'
+                    : 'text-[#b2bfce] hover:bg-[#1b283a] hover:text-white'
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -98,8 +98,8 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
                   <span
                     className={`px-2 py-0.5 rounded-full text-[10px] font-mono-code font-bold ${
                       isActive
-                        ? 'bg-[#141c2a] text-[#ffdcc2]'
-                        : 'bg-[#2a3548] text-[#ffb77a]'
+                        ? 'bg-[#c39a68] text-[#0c111b]'
+                        : 'bg-[#2a394d] text-[#d5ae7c]'
                     }`}
                   >
                     {item.badge}
@@ -110,15 +110,15 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
           })}
 
           {/* Quick Utility Tool: Licence Verifier Button */}
-          <div className="my-2 pt-2 border-t border-white/5">
+          <div className="my-2 pt-2 border-t border-white/10">
             <button
               onClick={() => {
                 onOpenLicenceVerifier();
                 onClose();
               }}
-              className="w-full flex items-center gap-3 p-3 rounded-lg bg-[#1f2a3c] hover:bg-[#2a3548] text-[#ffb77a] border border-[#d7790d]/30 font-space text-xs font-bold transition-all shadow-sm group"
+              className="w-full flex items-center gap-3 p-3 rounded-lg bg-[#202d40] hover:bg-[#2a394d] text-[#d5ae7c] border border-[#90724f]/45 font-space text-xs font-bold transition-all shadow-sm group"
             >
-              <span className="material-symbols-outlined text-[20px] text-[#72de5c] group-hover:rotate-12 transition-transform">
+              <span className="material-symbols-outlined text-[20px] text-[#7fa895] group-hover:rotate-12 transition-transform">
                 verified_user
               </span>
               <span>Verify CM/L or R-Number</span>
@@ -135,8 +135,8 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
             }}
             className={`flex items-center gap-3 p-2.5 rounded-lg text-xs transition-colors w-full font-hanken ${
               currentTab === 'feedback'
-                ? 'bg-[#2a3548] text-[#d8e3fb]'
-                : 'text-[#c6c6cc] hover:bg-[#2a3548]/30 hover:text-white'
+                ? 'bg-[#202d40] text-[#edf1f5]'
+                : 'text-[#b2bfce] hover:bg-[#1b283a] hover:text-white'
             }`}
           >
             <span className="material-symbols-outlined text-[18px]">comment</span>
@@ -149,8 +149,8 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
             }}
             className={`flex items-center gap-3 p-2.5 rounded-lg text-xs transition-colors w-full font-hanken ${
               currentTab === 'support'
-                ? 'bg-[#2a3548] text-[#d8e3fb]'
-                : 'text-[#c6c6cc] hover:bg-[#2a3548]/30 hover:text-white'
+                ? 'bg-[#202d40] text-[#edf1f5]'
+                : 'text-[#b2bfce] hover:bg-[#1b283a] hover:text-white'
             }`}
           >
             <span className="material-symbols-outlined text-[18px]">help</span>

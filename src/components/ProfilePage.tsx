@@ -45,7 +45,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ user, onBackToDashboar
   const preferences = ['Consumer mode', 'Hindi support', 'Email alerts', 'Compliance updates'];
 
   return (
-    <div className="min-h-screen bg-[#f6f8fb] px-4 py-8 text-[#172033] md:px-8">
+    <div className="profile-page min-h-screen bg-[#f6f8fb] px-4 py-8 text-[#172033] md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex items-center justify-between gap-4">
           <div>
